@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "title": "Unscored dev bootstrap \u2014 not an RH proof",
+  "claims": [
+    "The supplied proof.md is placeholder text describing a future proof-compression package. It establishes no Riemann hypothesis proof and claims no numeric proof score."
+  ],
+  "experiments": [],
+  "checks": [
+    {
+      "check": "five_percent",
+      "inputs": {
+        "candidate_bytes": 357
+      }
+    }
+  ]
+}

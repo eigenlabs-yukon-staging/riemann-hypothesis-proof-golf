@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "status": "unverified_demo_fixture",
+  "source_bytes": 357,
+  "real_baseline_verified": false,
+  "proof_sha256": "b14a8cec47dafe480118557421ef69d3adb9aef78a38d6d608f29318e811f1f8",
+  "repository": "https://github.com/Layr-Labs/riemann-hypothesis-golf",
+  "repository_access": "unavailable",
+  "verified_commit": null,
+  "minimum_improvement_basis_points": 500,
+  "comparison": "100 * candidate_bytes <= 95 * last_accepted_bytes"
+}

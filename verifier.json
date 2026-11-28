@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "id": "riemann-hypothesis-proof-golf",
+  "rules_path": "rules.md",
+  "review_standard": "rh-five-percent-manual-promotion-v1",
+  "objectives": [
+    {
+      "name": "source_bytes",
+      "direction": "-",
+      "unit": "bytes",
+      "semantics": "UTF-8 bytes of every submitted file except metadata-only submission.json; all source and helpers count. Numeric scores require verified baseline, proof validity and at least 5% reduction from the protected incumbent.",
+      "score_source": {
+        "claim": 0,
+        "count": "bytes"
+      },
+      "score_minimum": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "score_maximum": {
+        "numerator": "339",
+        "denominator": "1"
+      }
+    }
+  ],
+  "allow_unscored": true,
+  "policies": {
+    "scoring": {
+      "version": "source-bytes-five-percent-v1"
+    },
+    "validity": {
+      "version": "rh-exact-proof-or-unscored-bootstrap-v1"
+    }
+  },
+  "supported_policies": {
+    "scoring": [
+      {
+        "selector": {
+          "version": "source-bytes-five-percent-v1"
+        },
+        "instructions": "Return scores=null in model judgments; actual source bytes are derived by the protected count binding. Do not give any numeric score while the verified-baseline gate is false. Require 100*candidate_bytes <= 95*last_accepted_bytes. The fixture has no mathematical baseline score."
+      }
+    ],
+    "validity": [
+      {
+        "selector": {
+          "version": "rh-exact-proof-or-unscored-bootstrap-v1"
+        },
+        "instructions": "Accept the supplied bootstrap only as an unscored acknowledgment that its text is a placeholder and no RH proof is established. Reject assertions that it proves RH. For a real scored candidate require exact protected theorem and definitions, independent pinned Lean rebuild evidence, no added axioms or proof holes, complete counted sources and the 5% gate. Baseline is currently unverified; no numeric proof score can be authorized. Manual promotion must recheck the latest accepted incumbent."
+      }
+    ]
+  },
+  "provider": {
+    "model": "gpt-6-astra",
+    "reasoning_effort": "high",
+    "max_completion_tokens": 32768,
+    "timeout_seconds": 1200,
+    "background": true,
+    "max_attempts": 1
+  },
+  "limits": {
+    "max_followups": 3
+  },
+  "rules_files": [
+    "checkers/checkpoint.json"
+  ],
+  "checkers": [
+    {
+      "id": "five_percent",
+      "description": "Required exact integer 5% gate against an organizer checkpoint, AND an independently verified real baseline. Fixture status always blocks numerical proof scores.",
+      "source": "checkers/five_percent.py",
+      "files": [
+        "checkers/five_percent.py",
+        "checkers/checkpoint.json"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "candidate_bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 262144
+          }
+        },
+        "required": [
+          "candidate_bytes"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "passed": {
+            "type": "boolean"
+          },
+          "size_gate_passed": {
+            "type": "boolean"
+          },
+          "real_baseline_verified": {
+            "type": "boolean"
+          },
+          "incumbent_bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 262144
+          },
+          "maximum_candidate_bytes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 262144
+          }
+        },
+        "required": [
+          "passed",
+          "size_gate_passed",
+          "real_baseline_verified",
+          "incumbent_bytes",
+          "maximum_candidate_bytes"
+        ],
+        "additionalProperties": false
+      },
+      "required_for_score": true
+    }
+  ]
+}

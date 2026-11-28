@@ -1,0 +1,30 @@
+[
+  {
+    "id": "qualifying-size-still-unverified",
+    "check": "five_percent",
+    "inputs": {
+      "candidate_bytes": 339
+    },
+    "expected": {
+      "passed": false,
+      "size_gate_passed": true,
+      "real_baseline_verified": false,
+      "incumbent_bytes": 357,
+      "maximum_candidate_bytes": 339
+    }
+  },
+  {
+    "id": "too-small-reduction",
+    "check": "five_percent",
+    "inputs": {
+      "candidate_bytes": 340
+    },
+    "expected": {
+      "passed": false,
+      "size_gate_passed": false,
+      "real_baseline_verified": false,
+      "incumbent_bytes": 357,
+      "maximum_candidate_bytes": 339
+    }
+  }
+]
