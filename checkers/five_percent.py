@@ -11,7 +11,12 @@ def qualifies(candidate, incumbent):
 
 if __name__ == '__main__':
     data = json.load(sys.stdin)
-    policy = json.loads(Path(__file__).with_name('checkpoint.json').read_text())
+    # llm-verifier executes a copy at /snapshot/entrypoint.py; bundled protected
+    # data remains under /snapshot/files/<original repository-relative path>.
+    checkpoint = (Path('/snapshot/files/checkers/checkpoint.json')
+                  if Path(__file__).name == 'entrypoint.py'
+                  else Path(__file__).with_name('checkpoint.json'))
+    policy = json.loads(checkpoint.read_text())
     incumbent = policy['source_bytes']
     size_ok = qualifies(data['candidate_bytes'], incumbent)
     ready = policy['real_baseline_verified'] is True
